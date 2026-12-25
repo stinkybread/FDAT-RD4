@@ -1,0 +1,6 @@
+tensorrt-cu13==11.2.1.2
+triton-windows>=3.9
+cuda-python>=13.0
+safetensors>=0.4
+numpy>=1.26
+pillow>=10.0
