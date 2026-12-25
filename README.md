@@ -2,7 +2,7 @@
 
 **FDAT-RD4** is a ~4.17M-parameter (`4.13M` unshuffle) 2× super-resolution transformer designed from the ground up for fast, high-quality video upscaling on TensorRT 11.x.
 
-Compared to FDAT and FDAT-RD3, FDAT-RD4 cuts legacy overhead (`FastChannelAttention`, `SimplifiedAIM`, dense group-tail convolutions, `ConvTranspose2d`, and 2.88M-param relative-position bias tables), reinvests the budget into 15 shifted `(10×30)`/`(30×10)` 2D-RoPE spatial blocks + 5 pooled global dictionary blocks + SwiGLU `GatedConvFFN` + a full-resolution edge skip (`stem_full`), and ships with an ahead-of-time Triton → TensorRT 11.2 engine converter that runs at **~45.8 FPS** (`720×540 → 1440×1080`, FP16 on RTX 4080) with **zero external plugin DLLs**.
+Compared to FDAT and FDAT-RD3, FDAT-RD4 cuts legacy overhead (`FastChannelAttention`, `SimplifiedAIM`, dense group-tail convolutions, `ConvTranspose2d`, and 2.88M-param relative-position bias tables), reinvests the budget into 15 shifted `(10×30)`/`(30×10)` 2D-RoPE spatial blocks + 5 pooled global dictionary blocks + SwiGLU `GatedConvFFN` + a full-resolution edge skip (`stem_full`), and ships with an ahead-of-time Triton → TensorRT 11.2 engine converter that runs at **~58 FPS** in real-world playback/encoding (`720×540 → 1440×1080`, VapourKit 2 streams, FP16 on RTX 4080; ~45.8 FPS single-stream) with **zero external plugin DLLs**.
 
 | Folder | What it is |
 | :--- | :--- |
@@ -24,10 +24,10 @@ Compared to FDAT and FDAT-RD3, FDAT-RD4 cuts legacy overhead (`FastChannelAttent
 
 ### TensorRT 11.2.1.2 Inference (RTX 4080, FP16, standalone `.engine`, idle GPU)
 
-| Resolution | Latency | Throughput | Engine Size | PyTorch Parity |
+| Resolution | Single-Stream Latency | Throughput (Single-Stream / VapourKit 2-Stream) | Engine Size | PyTorch Parity |
 | :--- | :---: | :---: | :---: | :---: |
-| `720×540 → 1440×1080` | ~`21.8 ms` | **~`45.8 FPS`** | `27.9 MiB` | `96.2 dB` |
-| `1280×720 → 2560×1440` | ~`56.7 ms` | **~`17.6 FPS`** | — | — |
+| `720×540 → 1440×1080` | ~`21.8 ms` | `~45.8 FPS` / **~`58 FPS`** | `27.9 MiB` | `96.2 dB` |
+| `1280×720 → 2560×1440` | ~`56.7 ms` | `~17.6 FPS` | — | — |
 
 ### What Changed in FDAT-RD4
 

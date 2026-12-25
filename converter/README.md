@@ -23,7 +23,7 @@ run.bat model.safetensors --size 720x540 --test frame.png
 | Model | Resolution | Precision | Engine Size | Build Time | Latency (CUDA Graph) | Throughput |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **FDAT-RD4 v3 (`4.12M`, unshuffle)** | `720×540 → 1440×1080` | **FP16** | 27.91 MiB | 24.0 s | **21.86 ms** | **45.7 FPS** |
-| **FDAT-RD4 v3 (`4.16M`, mitchell)** | `720×540 → 1440×1080` | **FP16** | 27.95 MiB | 12.5 s | **21.83 ms** *(21.58 raw)* | **45.8–46.3 FPS** |
+| **FDAT-RD4 v3 (`4.16M`, mitchell)** | `720×540 → 1440×1080` | **FP16** | 27.95 MiB | 12.5 s | **21.83 ms** *(21.58 raw)* | **45.8 FPS** *(**~58 FPS** VapourKit 2-stream)* |
 | **FDAT-RD4 v3 (`4.16M`, mitchell)** | `720×540 → 1440×1080` | BF16 | 27.42 MiB | 9.9 s | **22.21 ms** | **45.0 FPS** |
 | **FDAT-RD4 v3 (`4.16M`, mitchell)** | `1280×720 → 2560×1440` | **FP16** | 34.40 MiB | 14.5 s | **56.67 ms** | **17.6 FPS** |
 | Legacy FDAT-RD4 v2 (`2.86M`, mitchell) | `720×540 → 1440×1080` | FP16 | 16.93 MiB | 23.4 s | 16.23 ms | 61.6 FPS |
